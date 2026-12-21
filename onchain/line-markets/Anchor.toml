@@ -1,0 +1,18 @@
+[toolchain]
+anchor_version = "1.0.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+line_markets = "9MmviEbDG2ueaA54Nd1zQykJUxfpXaLg5Q3ygpZzJwZ7"
+
+[programs.localnet]
+line_markets = "9MmviEbDG2ueaA54Nd1zQykJUxfpXaLg5Q3ygpZzJwZ7"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+
+[hooks]

@@ -1,0 +1,1546 @@
+{
+  "address": "9MmviEbDG2ueaA54Nd1zQykJUxfpXaLg5Q3ygpZzJwZ7",
+  "metadata": {
+    "name": "line_markets",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Traject draw-the-line prediction markets on MagicBlock Ephemeral Rollups"
+  },
+  "instructions": [
+    {
+      "name": "delegate_player",
+      "docs": [
+        "Moves a drawing book into the ER, on the deployment's validator."
+      ],
+      "discriminator": [
+        235,
+        159,
+        245,
+        102,
+        161,
+        199,
+        254,
+        89
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "user"
+        },
+        {
+          "name": "buffer_player",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                124,
+                47,
+                232,
+                222,
+                37,
+                230,
+                20,
+                220,
+                110,
+                110,
+                155,
+                85,
+                127,
+                22,
+                211,
+                24,
+                196,
+                38,
+                126,
+                143,
+                37,
+                65,
+                23,
+                72,
+                221,
+                188,
+                171,
+                226,
+                233,
+                8,
+                189,
+                86
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_player",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_player",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "player",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_program",
+          "address": "9MmviEbDG2ueaA54Nd1zQykJUxfpXaLg5Q3ygpZzJwZ7"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "delegate_round",
+      "docs": [
+        "Moves a market slot into the ER, on the deployment's validator."
+      ],
+      "discriminator": [
+        4,
+        60,
+        37,
+        224,
+        19,
+        130,
+        106,
+        111
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "buffer_round",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "round"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                124,
+                47,
+                232,
+                222,
+                37,
+                230,
+                20,
+                220,
+                110,
+                110,
+                155,
+                85,
+                127,
+                22,
+                211,
+                24,
+                196,
+                38,
+                126,
+                143,
+                37,
+                65,
+                23,
+                72,
+                221,
+                188,
+                171,
+                226,
+                233,
+                8,
+                189,
+                86
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_round",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "round"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_round",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "round"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "owner_program",
+          "address": "9MmviEbDG2ueaA54Nd1zQykJUxfpXaLg5Q3ygpZzJwZ7"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "sym",
+          "type": "u8"
+        },
+        {
+          "name": "len",
+          "type": "u16"
+        },
+        {
+          "name": "slot",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "enter",
+      "docs": [
+        "Joins the market starting at `start_at` (unix seconds) with a drawing, or redraws it (amount 0) and/or adds",
+        "to the stake. The first entry opens the market in its slot."
+      ],
+      "discriminator": [
+        139,
+        49,
+        209,
+        114,
+        88,
+        91,
+        77,
+        134
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "player",
+          "writable": true
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        },
+        {
+          "name": "bank",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "start_at",
+          "type": "i64"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "t",
+          "type": {
+            "vec": "u16"
+          }
+        },
+        {
+          "name": "d",
+          "type": {
+            "vec": "i32"
+          }
+        }
+      ]
+    },
+    {
+      "name": "finalize",
+      "docs": [
+        "Works out the result once every drawing is scored: the median, who lost, the fee and the share to split.",
+        "Too few players or too few recorded prices: everyone gets their stake back."
+      ],
+      "discriminator": [
+        171,
+        61,
+        218,
+        56,
+        127,
+        115,
+        12,
+        217
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_config",
+      "docs": [
+        "Sets up the deployment: the test-USDC mint, the fee, the ER validator, and the bank, moved into the ER."
+      ],
+      "discriminator": [
+        23,
+        235,
+        115,
+        232,
+        168,
+        96,
+        1,
+        231
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "bank",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "config"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "bank_eata",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "vault_eata",
+          "writable": true
+        },
+        {
+          "name": "vault_ata",
+          "writable": true
+        },
+        {
+          "name": "bank_eata_buffer",
+          "writable": true
+        },
+        {
+          "name": "bank_eata_record",
+          "writable": true
+        },
+        {
+          "name": "bank_eata_metadata",
+          "writable": true
+        },
+        {
+          "name": "ephemeral_token_program",
+          "address": "SPLxh1LVZzEkX99H6rqYizhytLWPZVV296zyYDPagv2"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "fee_bps",
+          "type": "u16"
+        },
+        {
+          "name": "validator",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "init_player",
+      "docs": [
+        "Makes a wallet's drawing book (anyone can pay for it)."
+      ],
+      "discriminator": [
+        114,
+        27,
+        219,
+        144,
+        50,
+        15,
+        228,
+        66
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "user"
+        },
+        {
+          "name": "player",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  97,
+                  121,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_round",
+      "docs": [
+        "Makes one reusable market slot (anyone can pay for it)."
+      ],
+      "discriminator": [
+        147,
+        244,
+        62,
+        18,
+        218,
+        248,
+        44,
+        234
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "sym",
+          "type": "u8"
+        },
+        {
+          "name": "len",
+          "type": "u16"
+        },
+        {
+          "name": "slot",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "pay",
+      "docs": [
+        "Pays one player (anyone can send it) and frees their drawing slot. The fee stays in the bank."
+      ],
+      "discriminator": [
+        119,
+        18,
+        216,
+        65,
+        192,
+        117,
+        122,
+        220
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "player",
+          "writable": true
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        },
+        {
+          "name": "bank",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "process_undelegation",
+      "discriminator": [
+        196,
+        28,
+        41,
+        206,
+        48,
+        37,
+        51,
+        167
+      ],
+      "accounts": [
+        {
+          "name": "base_account",
+          "writable": true
+        },
+        {
+          "name": "buffer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  110,
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  101,
+                  45,
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "base_account"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                181,
+                183,
+                0,
+                225,
+                242,
+                87,
+                58,
+                192,
+                204,
+                6,
+                34,
+                1,
+                52,
+                74,
+                207,
+                151,
+                184,
+                53,
+                6,
+                235,
+                140,
+                229,
+                25,
+                152,
+                204,
+                98,
+                126,
+                24,
+                147,
+                128,
+                167,
+                62
+              ]
+            }
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "account_seeds",
+          "type": {
+            "vec": "bytes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "record",
+      "docs": [
+        "Writes the live price into the market at its start and at the end of each bar. Anyone can call it; it only",
+        "accepts a price published after the moment it records, within half a bar of it."
+      ],
+      "discriminator": [
+        222,
+        57,
+        201,
+        216,
+        199,
+        90,
+        247,
+        136
+      ],
+      "accounts": [
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "feed"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "score",
+      "docs": [
+        "Scores one player's drawing once the market has ended."
+      ],
+      "discriminator": [
+        142,
+        67,
+        127,
+        112,
+        219,
+        69,
+        13,
+        225
+      ],
+      "accounts": [
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "player"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Config",
+      "discriminator": [
+        155,
+        12,
+        170,
+        224,
+        30,
+        250,
+        204,
+        130
+      ]
+    },
+    {
+      "name": "Player",
+      "discriminator": [
+        205,
+        222,
+        112,
+        7,
+        165,
+        155,
+        206,
+        218
+      ]
+    },
+    {
+      "name": "Round",
+      "discriminator": [
+        87,
+        127,
+        165,
+        51,
+        73,
+        78,
+        116,
+        174
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "BadMarket",
+      "msg": "That market doesn't exist."
+    },
+    {
+      "code": 6001,
+      "name": "MarketStarted",
+      "msg": "This market has started. Join the next one."
+    },
+    {
+      "code": 6002,
+      "name": "MarketNotOpen",
+      "msg": "This market isn't open yet."
+    },
+    {
+      "code": 6003,
+      "name": "SlotBusy",
+      "msg": "The last market in this slot is still paying out. Try again in a moment."
+    },
+    {
+      "code": 6004,
+      "name": "MarketFull",
+      "msg": "This market is full. Join the next one."
+    },
+    {
+      "code": 6005,
+      "name": "TooManyMarkets",
+      "msg": "You're in too many markets at once. Wait for one to finish."
+    },
+    {
+      "code": 6006,
+      "name": "ShapeCount",
+      "msg": "Draw 2 to 64 points."
+    },
+    {
+      "code": 6007,
+      "name": "ShapeTooFar",
+      "msg": "The drawing goes too far from the price."
+    },
+    {
+      "code": 6008,
+      "name": "ShapeBackwards",
+      "msg": "Start at the start and move forward in time."
+    },
+    {
+      "code": 6009,
+      "name": "ShapePastEnd",
+      "msg": "The drawing runs past the end."
+    },
+    {
+      "code": 6010,
+      "name": "ShapeTooShort",
+      "msg": "Draw all the way to the end."
+    },
+    {
+      "code": 6011,
+      "name": "StakeTooSmall",
+      "msg": "The smallest entry is $1."
+    },
+    {
+      "code": 6012,
+      "name": "StakeTooBig",
+      "msg": "You can put at most $500 in one market."
+    },
+    {
+      "code": 6013,
+      "name": "StakeMissing",
+      "msg": "Enter an amount to join this market."
+    },
+    {
+      "code": 6014,
+      "name": "BadPriceFeed",
+      "msg": "The price feed is wrong or out of date."
+    },
+    {
+      "code": 6015,
+      "name": "NothingToRecord",
+      "msg": "Nothing to record yet."
+    },
+    {
+      "code": 6016,
+      "name": "NotFinished",
+      "msg": "This market hasn't finished yet."
+    },
+    {
+      "code": 6017,
+      "name": "NotFinal",
+      "msg": "This market isn't ready to pay out."
+    },
+    {
+      "code": 6018,
+      "name": "NotAllScored",
+      "msg": "Every drawing has to be scored first."
+    },
+    {
+      "code": 6019,
+      "name": "NotInMarket",
+      "msg": "This player isn't in this market."
+    },
+    {
+      "code": 6020,
+      "name": "AlreadyDone",
+      "msg": "Already done."
+    },
+    {
+      "code": 6021,
+      "name": "WrongTokenAccount",
+      "msg": "That token account belongs to someone else."
+    },
+    {
+      "code": 6022,
+      "name": "WrongEphemeralAccount",
+      "msg": "Wrong ephemeral account."
+    },
+    {
+      "code": 6023,
+      "name": "Overflow",
+      "msg": "Number too large."
+    },
+    {
+      "code": 6024,
+      "name": "BadFee",
+      "msg": "The fee is out of range."
+    }
+  ],
+  "types": [
+    {
+      "name": "Config",
+      "docs": [
+        "One per deployment: the test-USDC mint and the bank that holds every stake. Stays on Solana; the ER reads it."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "bank",
+            "docs": [
+              "The Config PDA's token account: every stake goes in, every payout comes out."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "validator",
+            "docs": [
+              "The ER validator every account is delegated to."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Drawing",
+      "docs": [
+        "A drawing in a player's book: up to 64 points, t in hundredths of a minute, d in ppm from the start price."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "start_at",
+            "docs": [
+              "0 = free."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "d",
+            "type": {
+              "array": [
+                "i32",
+                64
+              ]
+            }
+          },
+          {
+            "name": "t",
+            "type": {
+              "array": [
+                "u16",
+                64
+              ]
+            }
+          },
+          {
+            "name": "n",
+            "type": "u8"
+          },
+          {
+            "name": "_pad",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Player",
+      "docs": [
+        "Each player's drawings. Created and delegated to the ER once per wallet. Zero-copy, like Round."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "drawings",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "Drawing"
+                  }
+                },
+                12
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_pad",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Round",
+      "docs": [
+        "One of three reusable market slots for a coin and length: a market is opened in slot (start ÷ length) mod 3,",
+        "so the open, running and paying-out markets never share one. Delegated to the ER once and reused.",
+        "Zero-copy: read in place (it is too big for the stack)."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "start_at",
+            "docs": [
+              "Unix seconds; 0 before the first market."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "path",
+            "docs": [
+              "path[0] is the start price, path[k] the price at the end of bar k; 0 = not recorded."
+            ],
+            "type": {
+              "array": [
+                "i64",
+                61
+              ]
+            }
+          },
+          {
+            "name": "pot",
+            "type": "u64"
+          },
+          {
+            "name": "fee",
+            "type": "u64"
+          },
+          {
+            "name": "losers",
+            "type": "u64"
+          },
+          {
+            "name": "share",
+            "docs": [
+              "The losers' money less the fee, shared among those above the median."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_weight",
+            "docs": [
+              "Sum of the winners' weights (fits u64: at most 64 × $500 × 2000²)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "seats",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "Seat"
+                  }
+                },
+                64
+              ]
+            }
+          },
+          {
+            "name": "med2",
+            "docs": [
+              "Twice the median accuracy (tenths)."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "len",
+            "type": "u16"
+          },
+          {
+            "name": "sym",
+            "type": "u8"
+          },
+          {
+            "name": "slot",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "status",
+            "type": "u8"
+          },
+          {
+            "name": "outcome",
+            "type": "u8"
+          },
+          {
+            "name": "recorded",
+            "docs": [
+              "Bar ends recorded (not counting the start)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "players",
+            "type": "u8"
+          },
+          {
+            "name": "scored",
+            "type": "u8"
+          },
+          {
+            "name": "paid",
+            "type": "u8"
+          },
+          {
+            "name": "_pad",
+            "type": {
+              "array": [
+                "u8",
+                1
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Seat",
+      "docs": [
+        "A player's place in a market."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "acc",
+            "docs": [
+              "Accuracy in tenths, once scored."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "flags",
+            "type": "u8"
+          },
+          {
+            "name": "_pad",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

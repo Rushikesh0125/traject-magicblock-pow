@@ -1,0 +1,18 @@
+{
+  "name": "traject-line-markets",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.19.0",
+  "scripts": {
+    "test": "pnpm --filter @easyperp/core test",
+    "typecheck": "pnpm -r typecheck",
+    "codegen": "pnpm --filter @easyperp/linemarkets codegen",
+    "devnet:setup": "pnpm --filter @easyperp/linemarkets exec tsx scripts/devnet-setup.ts",
+    "devnet:e2e": "pnpm --filter @easyperp/linemarkets exec tsx scripts/devnet-e2e.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}
