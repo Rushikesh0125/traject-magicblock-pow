@@ -1,12 +1,12 @@
-/* End-to-end run of one 5-minute SOL market on MagicBlock devnet, with three test wallets:
+/* End-to-end run of one 5-minute market on MagicBlock devnet, with two or three test wallets:
    onboard (test USDC + drawing book + deposit into the ER), enter three different drawings, crank (record the live
    price every minute, then score, finalize, pay) and print what each wallet got back.
-   Run: pnpm --filter @easyperp/linemarkets exec tsx scripts/devnet-e2e.ts   (takes up to ~11 minutes) */
+   Run: pnpm --filter @easyperp/linemarkets exec tsx scripts/devnet-e2e.ts [SOL|BTC|ETH] [2|3]   (default SOL, 3; takes up to ~11 minutes) */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { generateKeyPairSync } from "node:crypto";
 import { address, createKeyPairSignerFromBytes, createSolanaRpc, type KeyPairSigner } from "@solana/kit";
-import type { LineShape } from "@easyperp/core";
+import type { LineShape, PredictSym } from "@easyperp/core";
 import { chainMarketsAt, LM_DEVNET, roundPath, STATUS } from "../src/index";
 import { crankAll, depositIxs, enterIx, erBalance, grantIxs, isOnboarded, loadRounds, roundFor } from "../src/ops";
 import { send } from "../src/send";
@@ -35,7 +35,8 @@ async function wallets(): Promise<KeyPairSigner[]> {
   return Promise.all(keys.map((b) => createKeyPairSignerFromBytes(new Uint8Array(b))));
 }
 
-const players = await wallets();
+const sym = (process.argv[2] ?? "SOL") as PredictSym;
+const players = (await wallets()).slice(0, Number(process.argv[3] ?? 3));
 const len = 5;
 const drawings: LineShape[] = [
   [{ t: 0, r: 1 }, { t: 5, r: 1 }], // flat
@@ -59,13 +60,13 @@ for (let i = 0; i < 30; i++) {
 const before = await Promise.all(players.map((p) => erBalance(er, p.address, mint)));
 log("ER balances", before.map((b) => Number(b ?? 0n) / 1e6));
 
-// 2. Enter the next 5-minute SOL market (wait for the next one if this one is about to lock).
+// 2. Enter the next 5-minute market (wait for the next one if this one is about to lock).
 let now = Math.floor(Date.now() / 1000);
 const { open } = chainMarketsAt(len, now);
 log("market starts", new Date(open * 1000).toISOString(), "in", open - now, "s");
 for (const [i, p] of players.entries()) {
   const t0 = Date.now();
-  const sig = await send(er, [await enterIx(p, mint, "SOL", len, open, 10n * USD, drawings[i]!)], [admin, p]);
+  const sig = await send(er, [await enterIx(p, mint, sym, len, open, 10n * USD, drawings[i]!)], [admin, p]);
   log(`enter #${i}`, `${Date.now() - t0} ms`, sig.slice(0, 16));
 }
 
@@ -73,7 +74,7 @@ for (const [i, p] of players.entries()) {
 for (;;) {
   now = Math.floor(Date.now() / 1000);
   await crankAll(er, admin, mint, now, (m) => log(m));
-  const r = roundFor(await loadRounds(er, "SOL", len), open);
+  const r = roundFor(await loadRounds(er, sym, len), open);
   if (r) {
     const p = roundPath(r);
     log(`status ${r.status} recorded ${r.recorded} scored ${r.scored} paid ${r.paid}/${r.players}`, p ? `start $${p.start.toFixed(3)} last r ${p.path.at(-1)!.r.toFixed(5)}` : "");

@@ -6,7 +6,7 @@
 //! On the ER (every market): `enter` takes a drawing and a stake; `record` (anyone, every bar) writes the live price
 //! from MagicBlock's oracle into the market; after the end, `score` (anyone, per player) scores each drawing against
 //! that path, `finalize` (anyone) works out the median and the fee, and `pay` (anyone, per player) sends the money.
-//! The rules match the TypeScript ones (packages/core/src/predict.ts); the maths is in `math.rs`.
+//! The rules match the play-money markets (packages/core/src/predict.ts); the maths is in `math.rs`.
 use anchor_lang::prelude::*;
 use anchor_spl::associated_token::AssociatedToken;
 use anchor_spl::token::{self, Mint, Token, TokenAccount, Transfer};
@@ -38,7 +38,7 @@ pub const LOCK_SEC: i64 = 5;
 pub const MIN_STAKE: u64 = 1_000_000;
 pub const MAX_STAKE: u64 = 500_000_000;
 /// Fewer players than this and everyone is refunded.
-pub const MIN_PLAYERS: u8 = 3;
+pub const MIN_PLAYERS: u8 = 2;
 
 /// MagicBlock's real-time pricing oracle (Pyth Lazer prices, written on the ER every 50–200 ms).
 pub const ORACLE_PROGRAM_ID: Pubkey = pubkey!("PriCems5tHihc6UDXDjzjeawomAwBduWMGAi8ZUjppd");

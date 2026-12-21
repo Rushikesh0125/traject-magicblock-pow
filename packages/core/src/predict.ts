@@ -18,7 +18,7 @@ export const PREDICT = {
   minStake: 1_000_000,
   maxStake: 500_000_000,
   /** A market needs this many players, or everyone is refunded. */
-  minLinePlayers: 3,
+  minLinePlayers: 2,
 } as const;
 
 export type PredictSym = (typeof PREDICT.syms)[number];

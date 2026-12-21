@@ -1,0 +1,47 @@
+{
+  "SOL-5": [
+    "A4dj1QCAupt2q5iuZKrojyzbQTPgeUMfnM4WXmt9rw61",
+    "C4EFmBo9dQhPL749cg6Pidm3EWrYef1NEzB7TfQJdPxH",
+    "79Rs4XH74xoRdjHb1rkEedqPbaANkjA7mqMg8pPRcsnK"
+  ],
+  "SOL-60": [
+    "3zzoQQLWrNgujLwztAHGLLYELivVS8Hot7pzgxRSvKGx",
+    "FhG9bkef5jiEcaTcbYXeVixpzPUtHjsS7Waoyx7wJtTj",
+    "ACkvW2Ft4jbxmTeUgvRpe3coCyEShPXQeYdC1SGS1kvU"
+  ],
+  "SOL-240": [
+    "5GzgLDov85JHH93Gv5iViqCMJ8SKXSkjpKno4WgjHGeY",
+    "G4PwJYyWw4ahkqj9hMEHuuRNwwWVoFw5r2ThaDHwYsb4",
+    "D5xrysSZKMLSMafvxxcM7nVJp4z7vC6ssCiwcF7Ec4Mo"
+  ],
+  "BTC-5": [
+    "B6snsbsPEr1Gz7mtETFzu5rxKK8bKnQPpbkkHzuzZArA",
+    "C6v94cG9Vvspr7K5on4SPtz6wm6SY98THBaJoYPrM3L",
+    "48VHZFL4Xz5QHcsR59pcdniv2NmGGjFJPh4aiWicBhWo"
+  ],
+  "BTC-60": [
+    "eKJkVXtZvxBRDbqatG1oU6URnVCdEHgWxYdD6JE9N6U",
+    "GXbdPwRtta6m6mdxhhSePfGpwB9XDXJyxGFyFuCrEmMS",
+    "UNywNptxP291Zez367W2qiih91iGWP8bzpkQ8dZC8mm"
+  ],
+  "BTC-240": [
+    "DE8MAYiAJFM5xA9XJxXEMxeFxvr5GJWz6tNn4e2zYkjQ",
+    "A6Sb3zf3buCYrpJgWJiUfXyTr9UWEaVb5Aiek7A5NrbB",
+    "EeVs4ua1QJTUAkPYsXCs6ufpixN1gsa6a6zo8rTdKWEj"
+  ],
+  "ETH-5": [
+    "57dC1JH9cWTCMQ1kAFDRtpKZKmsCnNag4FeZmy7btNkr",
+    "FijFLJUrYBqXE6FChgkqmCA8uTSxx2nqfM6zqJy9QVKe",
+    "7uX2HRXystVtnjbyAkSgimNMDzNyBVkkojy3Hyy4ZheA"
+  ],
+  "ETH-60": [
+    "2XV9TRM2m1K7y9dtpVGdwm1kMhGqjo3RQrgfVa79aZJx",
+    "BX4F8zDvvZcdVYr5xKXSMerdhJ7ysXEvZewPYsk7hHha",
+    "Fr2wYU9KhcBzdGjfbmPMztovZuyk1jpgK9SkxTFVvWx9"
+  ],
+  "ETH-240": [
+    "BiMecr3gmCFs1XdBrrGRN7m49icFRRLEVCrM7kAS1E1A",
+    "HYv9X9PEuqqgGNKfD25upCUeTBzjrjSEEEh3i5N2gKEt",
+    "5pJ7k3sWwyufy4HWscoLqb5Grxi6ayvxmRDcP2d8jNU4"
+  ]
+}

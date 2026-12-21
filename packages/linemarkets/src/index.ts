@@ -2,9 +2,10 @@
    onchain/line-markets plus addresses, the market schedule and drawing conversion. The rules mirror
    packages/core/src/predict.ts; the program re-checks everything. */
 import type { LineShape, PredictSym } from "@easyperp/core";
-import { type Address, address, getAddressEncoder, getProgramDerivedAddress } from "@solana/kit";
+import { type Address, address, getAddressDecoder, getAddressEncoder, getProgramDerivedAddress } from "@solana/kit";
 import { findAssociatedTokenPda, TOKEN_PROGRAM_ADDRESS } from "@solana-program/token";
 import { findConfigPda, findPlayerPda, LINE_MARKETS_PROGRAM_ADDRESS, type Round } from "./generated";
+import roundTable from "./rounds.json";
 
 export * from "./generated";
 
@@ -34,7 +35,7 @@ export const LM = {
   lockSec: 5,
   minStake: 1_000_000,
   maxStake: 500_000_000,
-  minPlayers: 3,
+  minPlayers: 2,
   maxPlayers: 64,
   maxPoints: 64,
   /** Test USDC has 6 decimals, like USDC: amounts are micro-dollars, as in @easyperp/core. */
@@ -85,19 +86,31 @@ export async function findRoundPda(sym: PredictSym, len: number, slot: number) {
   return pda;
 }
 
-export async function configAddress() {
-  const [pda] = await findConfigPda();
-  return pda;
+/** The same address from a fixed table: working one out takes real processing time, and the server reads all 27
+ *  over and over. scripts/round-table.ts writes the table; a test checks it. */
+export const roundAddress = (sym: PredictSym, len: number, slot: number) =>
+  (roundTable as Record<string, string[]>)[`${sym}-${len}`]![slot] as Address;
+
+/** Remembers worked-out addresses, for the same reason. */
+const known = new Map<string, Promise<Address>>();
+function remember(key: string, find: () => Promise<Address>) {
+  const hit = known.get(key);
+  if (hit) return hit;
+  if (known.size > 2000) known.clear();
+  const p = find();
+  known.set(key, p);
+  p.catch(() => known.delete(key));
+  return p;
 }
-export async function playerAddress(user: Address) {
-  const [pda] = await findPlayerPda({ user });
-  return pda;
-}
+
+export const configAddress = () => remember("config", async () => (await findConfigPda())[0]);
+export const playerAddress = (user: Address) => remember(`player ${user}`, async () => (await findPlayerPda({ user }))[0]);
 /** A wallet's test-USDC token account (the same address on Solana and, once deposited, on the ER). */
-export async function tokenAccount(owner: Address, mint: Address) {
-  const [ata] = await findAssociatedTokenPda({ owner, mint, tokenProgram: TOKEN_PROGRAM_ADDRESS });
-  return ata;
-}
+export const tokenAccount = (owner: Address, mint: Address) =>
+  remember(
+    `token ${owner} ${mint}`,
+    async () => (await findAssociatedTokenPda({ owner, mint, tokenProgram: TOKEN_PROGRAM_ADDRESS }))[0],
+  );
 /** The bank: the Config PDA's token account, which holds every stake. */
 export async function bankAddress(mint: Address) {
   return tokenAccount(await configAddress(), mint);
@@ -124,6 +137,57 @@ export function encodeShape(shape: LineShape) {
 }
 export function decodeShape(t: readonly number[], d: readonly number[], n: number): LineShape {
   return Array.from({ length: n }, (_, i) => ({ t: t[i]! / 100, r: 1 + d[i]! / 1e6 }));
+}
+
+const view = (b: Uint8Array | ReadonlyBytes) => new DataView(b.buffer as ArrayBuffer, b.byteOffset, b.byteLength);
+type ReadonlyBytes = { readonly buffer: ArrayBufferLike; readonly byteOffset: number; readonly byteLength: number };
+const addressAt = (b: Parameters<ReturnType<typeof getAddressDecoder>["decode"]>[0], at: number) =>
+  getAddressDecoder().decode(b, at);
+
+/** A market account, reading only the seats that are taken (the generated decoder turns all 64 into addresses, which
+ *  is most of its cost). Offsets follow the program's `Round`; a test compares it with the generated decoder. */
+export function readRound(data: Parameters<typeof addressAt>[0]) {
+  const v = view(data);
+  const u64 = (at: number) => v.getBigUint64(at, true);
+  const players = v.getUint8(3628);
+  return {
+    startAt: v.getBigInt64(8, true),
+    path: Array.from({ length: 61 }, (_, k) => v.getBigInt64(16 + k * 8, true)),
+    pot: u64(504),
+    fee: u64(512),
+    losers: u64(520),
+    share: u64(528),
+    totalWeight: u64(536),
+    seats: Array.from({ length: players }, (_, i) => {
+      const at = 544 + i * 48;
+      return { user: addressAt(data, at), amount: u64(at + 32), acc: v.getUint16(at + 40, true), flags: v.getUint8(at + 42) };
+    }),
+    med2: v.getUint32(3616, true),
+    len: v.getUint16(3620, true),
+    sym: v.getUint8(3622),
+    slot: v.getUint8(3623),
+    status: v.getUint8(3625),
+    outcome: v.getUint8(3626),
+    recorded: v.getUint8(3627),
+    players,
+    scored: v.getUint8(3629),
+    paid: v.getUint8(3630),
+  };
+}
+
+/** One drawing out of a player's book: the one for this market, or null. */
+export function readDrawing(data: Parameters<typeof addressAt>[0], round: Address, startSec: number): LineShape | null {
+  const v = view(data);
+  for (let i = 0; i < 12; i++) {
+    const at = 40 + i * 432;
+    if (Number(v.getBigInt64(at + 32, true)) !== startSec || addressAt(data, at) !== round) continue;
+    const n = v.getUint8(at + 424);
+    return Array.from({ length: n }, (_, k) => ({
+      t: v.getUint16(at + 296 + k * 2, true) / 100,
+      r: 1 + v.getInt32(at + 40 + k * 4, true) / 1e6,
+    }));
+  }
+  return null;
 }
 
 /** The real path so far as a drawing-shaped line ({0, 1}, then each recorded bar end), and the start price in

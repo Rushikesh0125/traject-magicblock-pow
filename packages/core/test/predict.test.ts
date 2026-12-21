@@ -132,13 +132,14 @@ describe("line markets", () => {
     const r = settleLine([90, 70, 50].map((a, i) => ({ user: `p${i}`, amount: 2 * USD, accuracy: a })));
     expect(r.payouts.map((p) => p.payout)).toEqual([4 * USD - feeOf(6 * USD, 2 * USD), 2 * USD, 0]);
   });
+  it("plays with two: the closer line takes the other's stake, less the fee", () => {
+    const r = settleLine([90, 10].map((a, i) => ({ user: `p${i}`, amount: 10 * USD, accuracy: a })));
+    expect(r.payouts.map((p) => p.payout)).toEqual([19 * USD, 0]);
+    expect(r.fee).toBe(USD);
+  });
   it("refunds with too few players, no price, or everyone tied", () => {
-    expect(
-      settleLine([
-        { user: "a", amount: USD, accuracy: 90 },
-        { user: "b", amount: USD, accuracy: 10 },
-      ]).fee,
-    ).toBe(0);
+    const alone = settleLine([{ user: "a", amount: USD, accuracy: 90 }]);
+    expect([alone.fee, alone.payouts[0]!.payout]).toEqual([0, USD]);
     const tie = settleLine([1, 2, 3].map((i) => ({ user: `p${i}`, amount: USD, accuracy: 50 })));
     expect(tie.payouts.every((p) => p.payout === USD)).toBe(true);
     const noPrice = settleLine([1, 2, 3].map((i) => ({ user: `p${i}`, amount: USD, accuracy: Number.NaN })));

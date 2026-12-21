@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@11.19.0",
   "scripts": {
-    "test": "pnpm --filter @easyperp/core test",
+    "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "codegen": "pnpm --filter @easyperp/linemarkets codegen",
     "devnet:setup": "pnpm --filter @easyperp/linemarkets exec tsx scripts/devnet-setup.ts",

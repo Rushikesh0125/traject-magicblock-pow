@@ -1,5 +1,5 @@
 //! Scoring and payouts for draw-the-line markets, in integers. Mirrors packages/core/src/predict.ts (lineScale,
-//! checkLineShape, scoreLine, settleLine) so the on-chain markets play by the same rules as the TypeScript ones.
+//! checkLineShape, scoreLine, settleLine) so the on-chain markets play by the same rules as the play-money ones.
 //!
 //! Units: time `t` in hundredths of a minute after the start; a price ratio as `d` = (price ÷ start − 1) in
 //! millionths (ppm); accuracy in tenths (0..=1000 = 0.0..=100.0).
@@ -204,6 +204,20 @@ mod tests {
         let total: u128 = accs.iter().map(|&x| weight(a, x, med2)).sum();
         let pays: Vec<u64> = accs.iter().map(|&x| payout(a, x, med2, losers - fee, total)).collect();
         assert_eq!(pays, vec![18_500_000, 10_000_000, 0]);
+    }
+
+    #[test]
+    fn two_players_closer_line_wins() {
+        // $10 each, accuracies 70 and 40: the median sits between them, so the closer line wins the other's $10 less
+        // the fee (5% of $20 = $1). A tie leaves nobody below the median, so finalize refunds both.
+        let (a, accs) = (10_000_000u64, [700u16, 400]);
+        let med2 = median2(&mut accs.clone());
+        let fee = fee_of(2 * a, a, 500);
+        let total: u128 = accs.iter().map(|&x| weight(a, x, med2)).sum();
+        let pays: Vec<u64> = accs.iter().map(|&x| payout(a, x, med2, a - fee, total)).collect();
+        assert_eq!(pays, vec![19_000_000, 0]);
+        let tie = median2(&mut [500, 500]);
+        assert_eq!((weight(a, 500, tie), payout(a, 500, tie, 0, 0)), (0, a));
     }
 
     #[test]

@@ -23,9 +23,7 @@ import {
   chainMarketsAt,
   configAddress,
   decodePlayer,
-  decodeRound,
   encodeShape,
-  findRoundPda,
   getDelegatePlayerInstructionAsync,
   getEnterInstruction,
   getFinalizeInstruction,
@@ -40,7 +38,8 @@ import {
   lmBarSec,
   lmPathPoints,
   playerAddress,
-  type Round,
+  readRound,
+  roundAddress,
   SEAT_PAID,
   SEAT_SCORED,
   STATUS,
@@ -107,7 +106,7 @@ export async function enterIx(
   return getEnterInstruction({
     user,
     config: await configAddress(),
-    round: await findRoundPda(sym, len, slotOf(startSec, len)),
+    round: roundAddress(sym, len, slotOf(startSec, len)),
     player: await playerAddress(user.address),
     userAta: await tokenAccount(user.address, mint),
     bank: await bankAddress(mint),
@@ -120,27 +119,24 @@ export async function enterIx(
 
 /* ---------- reading ---------- */
 
-/** Every market slot for a coin and length, decoded (missing ones skipped). */
-export async function loadRounds(er: Rpc, sym: PredictSym, len: number) {
-  const addrs = await Promise.all([0, 1, 2].map((s) => findRoundPda(sym, len, s)));
+async function readRounds(er: Rpc, addrs: Address[]) {
   const accts = await fetchEncodedAccounts(er, addrs);
-  return accts.flatMap((a) => {
-    const r = decodeRound(a);
-    return r.exists ? [{ address: r.address, ...r.data }] : [];
-  });
+  return accts.flatMap((a) => (a.exists && a.data.length >= 3632 ? [{ address: a.address, ...readRound(a.data) }] : []));
 }
+/** Every market slot for a coin and length, decoded (missing ones skipped). */
+export const loadRounds = (er: Rpc, sym: PredictSym, len: number) =>
+  readRounds(
+    er,
+    [0, 1, 2].map((s) => roundAddress(sym, len, s)),
+  );
 export type RoundView = Awaited<ReturnType<typeof loadRounds>>[number];
 
 /** Every market slot of every coin and length (27 accounts, one request). */
-export async function loadAllRounds(er: Rpc) {
-  const keys = LM_SYMS.flatMap((sym) => LM.lens.flatMap((len) => [0, 1, 2].map((s) => ({ sym, len, s }))));
-  const addrs = await Promise.all(keys.map((k) => findRoundPda(k.sym, k.len, k.s)));
-  const accts = await fetchEncodedAccounts(er, addrs);
-  return accts.flatMap((a) => {
-    const r = decodeRound(a);
-    return r.exists ? [{ address: r.address, ...r.data }] : [];
-  });
-}
+export const loadAllRounds = (er: Rpc) =>
+  readRounds(
+    er,
+    LM_SYMS.flatMap((sym) => LM.lens.flatMap((len) => [0, 1, 2].map((s) => roundAddress(sym, len, s)))),
+  );
 
 /** The market with this start in its slot, if it has been opened. */
 export const roundFor = (rounds: RoundView[], startSec: number) => rounds.find((r) => Number(r.startAt) === startSec) ?? null;
@@ -162,7 +158,7 @@ export async function loadPlayer(er: Rpc, user: Address) {
 
 /* ---------- the crank (ER) ---------- */
 
-const scoringAt = (r: Round) => Number(r.startAt) + r.len * 60 + lmBarSec(r.len) / 2;
+const scoringAt = (r: RoundView) => Number(r.startAt) + r.len * 60 + lmBarSec(r.len) / 2;
 
 /** What a market needs next, given the time: a price recorded, drawings scored, the result worked out, payouts. */
 export async function crankIxs(r: RoundView, mint: Address, nowSec: number) {
@@ -212,31 +208,34 @@ export async function crankIxs(r: RoundView, mint: Address, nowSec: number) {
   return out;
 }
 
-/** One pass over every opened market: sends whatever each needs. Failures are logged and retried next pass
- *  (a record sent a moment early, a market another crank just moved on). */
-export async function crankAll(
+/** One pass over these markets: sends whatever each needs, several markets at a time. Failures are logged and retried
+ *  next pass (a record sent a moment early, a market another crank just moved on). */
+export async function crankRounds(
   er: Rpc,
   payer: KeyPairSigner,
   mint: Address,
+  rounds: RoundView[],
   nowSec = Math.floor(Date.now() / 1000),
   log = console.log,
 ) {
   let sent = 0;
-  for (const sym of LM_SYMS)
-    for (const len of LM.lens) {
-      const rounds = await loadRounds(er, sym, len);
-      for (const r of rounds) {
-        for (const ixs of await crankIxs(r, mint, nowSec)) {
-          try {
-            await send(er, ixs, [payer], { timeoutMs: 20_000 });
-            sent++;
-          } catch (e) {
-            log(`crank ${sym}-${len} ${Number(r.startAt)}: ${(e as Error).message.slice(0, 200)}`);
-          }
+  await Promise.all(
+    rounds.map(async (r) => {
+      for (const ixs of await crankIxs(r, mint, nowSec)) {
+        try {
+          await send(er, ixs, [payer], { timeoutMs: 20_000 });
+          sent++;
+        } catch (e) {
+          log(`crank ${LM_SYMS[r.sym]}-${r.len} ${Number(r.startAt)}: ${(e as Error).message.slice(0, 200)}`);
         }
       }
-    }
+    }),
+  );
   return sent;
 }
+
+/** One pass over every market. */
+export const crankAll = async (er: Rpc, payer: KeyPairSigner, mint: Address, nowSec?: number, log = console.log) =>
+  crankRounds(er, payer, mint, await loadAllRounds(er), nowSec, log);
 
 export { chainMarketsAt, TOKEN_PROGRAM_ADDRESS };

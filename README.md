@@ -41,7 +41,7 @@ payout per player). In our devnet run, entries confirmed in 370–700 ms.
   in TypeScript in [`predict.ts`](packages/core/src/predict.ts). Below the median loses the stake, on it gets the stake
   back, above it shares the losers' money by stake × (accuracy − median)².
 - **Fee:** 5% of the pot, never more than the losers put in, so a winner never gets back less than their stake.
-- **Refunds:** fewer than 3 players, no start price, or under ¾ of the prices recorded.
+- **Refunds:** fewer than 2 players, no start price, or under ¾ of the prices recorded.
 - **Limits:** 64 players a market, 64 points a line, 12 open lines per wallet, $1–$500 a market.
 
 ### A real run
@@ -53,6 +53,13 @@ One 5-minute SOL market on devnet, three test wallets, $10 each (`devnet-e2e.ts`
 | Up 0.2% | 78.6 | $18.50 |
 | Flat | 61.7 | $10.00 |
 | Down 0.2% | 47.6 | $0.00 |
+
+Two players are enough. One 5-minute ETH market, two test wallets, $10 each (`devnet-e2e.ts ETH 2`):
+
+| Line | Accuracy (median 77.55) | Got back |
+|---|---|---|
+| Flat | 87.7 | $19.00 |
+| Up 0.2% | 67.4 | $0.00 |
 
 ## What's in the repo
 
@@ -86,9 +93,11 @@ To run your own copy on devnet:
    `solana airdrop 1 -k <key> --url https://rpc.magicblock.app/devnet`.
 2. Make a program key and put its address in `declare_id!` and `Anchor.toml`. Build and deploy with `solana program deploy`.
 3. Refresh the client: `anchor idl build -p line_markets -o target/idl/line_markets.json`, copy it to
-   `packages/linemarkets/src/line_markets.idl.json`, then `pnpm codegen`.
+   `packages/linemarkets/src/line_markets.idl.json`, then `pnpm codegen` and
+   `pnpm --filter @easyperp/linemarkets exec tsx scripts/round-table.ts` (the market addresses).
 4. Set `packages/linemarkets/src/devnet.json` to `{}` so setup creates your own test USDC, then `pnpm devnet:setup`.
-5. `pnpm devnet:e2e` plays a full 5-minute market with three test wallets (up to about 11 minutes).
+5. `pnpm devnet:e2e` plays a full 5-minute market with three test wallets (up to about 11 minutes). Add `ETH 2` for a
+   two-player ETH market.
 
 ## Not done yet
 
